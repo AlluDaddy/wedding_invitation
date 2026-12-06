@@ -141,6 +141,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
   filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));
 }
 @media(max-width:600px){.hero .rings-accent{width:58px;bottom:16px;right:16px}}
+.hero .ganesha{width:clamp(78px,10vw,110px);margin:0 auto 22px;filter:drop-shadow(0 2px 10px rgba(201,162,75,.45))}
 .hero .eyebrow{
   letter-spacing:.42em;text-transform:uppercase;font-size:.78rem;
   color:var(--terracotta);margin-bottom:26px;
@@ -160,16 +161,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 }
 @keyframes spread{from{letter-spacing:.02em;opacity:0}to{letter-spacing:.34em;opacity:1}}
 
-.music-btn{
-  margin-top:40px;display:inline-flex;align-items:center;gap:9px;
-  padding:12px 26px;border-radius:999px;cursor:pointer;
-  background:linear-gradient(180deg,#e2c073,var(--gold));
-  color:#2e1240;font-size:.85rem;font-weight:500;letter-spacing:.06em;border:none;
-  box-shadow:0 8px 24px rgba(201,162,75,.4);transition:transform .2s,box-shadow .2s;
-}
-.music-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,162,75,.5)}
-.music-btn .dot{width:8px;height:8px;border-radius:50%;background:#2e1240;opacity:.55}
-.music-btn.playing .dot{animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
 
 /* floating florals */
@@ -381,8 +372,8 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
   box-shadow:0 26px 60px -22px rgba(30,10,40,.75);
   border:1px solid rgba(201,162,75,.45);
 }
-.ticket-photo{border-radius:14px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(201,162,75,.4)}
-.ticket-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.ticket-photo{border-radius:14px;overflow:hidden;aspect-ratio:3/2;border:1px solid rgba(201,162,75,.4)}
+.ticket-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .ticket-names{font-family:var(--font-script);font-size:2rem;text-align:center;color:var(--gold);margin:16px 0 6px}
 /* perforation divider with side notches */
 .ticket-perf{position:relative;height:26px;margin:2px -16px}
@@ -502,7 +493,16 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
 /* Meet the Bride & Groom — text centered, 4 polaroids in the corners */
 .people-sec{position:relative}
 .people-sec .wrap{min-height:82vh;display:flex;align-items:center;justify-content:center}
-.people-center{max-width:480px;text-align:center;z-index:3;position:relative}
+.people-center{max-width:900px;width:100%;text-align:center;z-index:3;position:relative}
+/* framed, slightly tilted bride & groom portraits */
+.framed{width:min(280px,78%);margin:0 auto 30px;padding:10px;border-radius:6px;
+  background:linear-gradient(135deg,#e2c073,var(--gold),#a9812f);
+  box-shadow:0 26px 50px -20px rgba(74,29,92,.55);transition:transform .35s ease}
+.framed img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;
+  border:6px solid #fbf7ef;border-radius:3px;filter:contrast(1.08) saturate(1.1)}
+.framed.tilt-l{transform:rotate(-4deg)}
+.framed.tilt-r{transform:rotate(4deg)}
+.framed:hover{transform:rotate(0) scale(1.03)}
 /* polaroids anchored to the SECTION corners (full width), well clear of the centered text */
 .people-sec .poly{position:absolute;width:clamp(140px,13vw,200px);z-index:1}
 .people-sec .p1{top:20px;left:24px;transform:rotate(-8deg)}
@@ -528,6 +528,13 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
 .rsvp-text{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);width:52%;text-align:center;z-index:2;
   font-family:var(--font-head);font-style:italic;color:#8a1a5c;line-height:1.35;
   font-size:clamp(.86rem,1.9vw,1.2rem);text-shadow:0 1px 2px rgba(255,240,210,.4)}
+
+/* Dress Code — outfit illustration cards */
+.outfit-group{margin-top:40px}
+.outfit-head{font-family:var(--font-script);font-size:2.4rem;color:var(--gold);margin-bottom:16px}
+.outfit{max-width:900px;margin:0 auto;background:#fbf7ef;border-radius:16px;padding:10px;
+  box-shadow:0 22px 46px -18px rgba(0,0,0,.55)}
+.outfit img{width:100%;height:auto;border-radius:12px}
 
 /* Dress Code — copy left, two tilted outfit polaroids offset on the right */
 .dress-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;text-align:left}
@@ -595,18 +602,11 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
   <span class="floral tl">❀</span><span class="floral tr">✿</span>
   <span class="floral bl">✿</span><span class="floral br">❀</span>
   <div class="wrap">
+    <img class="ganesha" src="assets/01-hero/ganesha-gold.png" alt="Lord Ganesha" />
     <p class="eyebrow" id="heroDate">Wedding Day · 13 · 12 · 2026</p>
     <h1 class="names"><span id="name1">Raghu</span><span class="amp">&amp;</span><span id="name2">Priyanka</span></h1>
     <p class="getting">are getting married</p>
-    <button class="music-btn" id="musicBtn">
-      <span class="dot"></span> Tap Here For Music <span>✨</span>
-    </button>
-    <!-- Add your song: put an mp3 next to this file and set the src below -->
-    <audio id="song" loop preload="none">
-      <source src="music.mp3" type="audio/mpeg" />
-    </audio>
   </div>
-  <img class="rings-accent" src="assets/01-hero/hero-rings-accent.png" alt="" />
 </header>
 
 <!-- ============================== WELCOME / DETAILS ============================== -->
@@ -623,7 +623,7 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
 
       <!-- ornate invitation "ticket" — photo swaps in assets/02-welcome/ -->
       <div class="ticket">
-        <div class="ticket-photo"><img src="assets/02-welcome/welcome-couple-card.png" alt="Raghu &amp; Priyanka" /></div>
+        <div class="ticket-photo"><img src="assets/02-welcome/welcome-couple-landscape.png" alt="Raghu &amp; Priyanka" /></div>
         <div class="ticket-names" id="ticketNames">Raghu &amp; Priyanka</div>
         <div class="ticket-perf"><span class="ticket-notch l"></span><span class="ticket-notch r"></span></div>
         <div class="ticket-row"><span class="k"><b>Wedding</b><span id="wedDate">13 Dec 2026</span></span><span class="v" id="wedTime">8:22 PM</span></div>
@@ -662,7 +662,7 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
       <div class="divider" style="margin-left:0"></div>
       <!-- vintage TV: couple-by-fire photo shows inside the screen -->
       <div class="tv">
-        <div class="tv-screen" style="background-image:url('assets/05-schedule/schedule-tv-photo.png')"></div>
+        <div class="tv-screen" style="background-image:url('assets/05-schedule/schedule-tv-art.png')"></div>
         <img class="tv-frame" src="assets/05-schedule/schedule-tv-frame.png" alt="" />
       </div>
     </div>
@@ -679,22 +679,18 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
 <!-- ============================== BRIDE & GROOM ============================== -->
 <section class="people-sec reveal">
   <div class="wrap">
-    <!-- scattered polaroids — swap files in assets/06-bride-groom-gallery/ or 01-hero/ -->
-    <div class="poly p1"><img src="assets/06-bride-groom-gallery/gallery-couple-flowers.jpg" alt="" /></div>
-    <div class="poly p2"><img src="assets/01-hero/hero-couple-portrait.jpg" alt="" /></div>
-    <div class="poly p3 land"><img src="assets/03-story/footer-couple-bw.png" alt="" /></div>
-    <div class="poly p4"><img src="assets/06-bride-groom-gallery/gallery-bouquet-rings.jpg" alt="" /></div>
-
     <div class="people-center">
       <h2 class="sec-title"><span class="cap">M</span>eet the <span class="cap">B</span>ride &amp; <span class="cap">G</span>room</h2>
       <div class="divider"></div>
       <div class="people">
         <div class="person">
+          <div class="framed tilt-l"><img src="assets/06-bride-groom-gallery/bride.png" alt="Priyanka, the bride" /></div>
           <p>A creative soul with a love for art, music, and quiet mornings. Priya believes in meaningful moments and the magic of love.</p>
           <div class="role">the bride</div>
           <h3>Priyanka</h3>
         </div>
         <div class="person">
+          <div class="framed tilt-r"><img src="assets/06-bride-groom-gallery/groom.png" alt="Raghu, the groom" /></div>
           <p>An adventure seeker with a kind heart and endless optimism. Raghu is grateful every day for the love they share.</p>
           <div class="role">the groom</div>
           <h3>Raghu</h3>
@@ -711,33 +707,10 @@ footer.dark .heart{color:#f1e4ee;opacity:.8}
     <div class="divider"></div>
     <!-- swap any file in assets/ to change a gallery photo -->
     <div class="gallery-grid">
-      <a href="assets/01-hero/hero-couple-portrait.jpg" target="_blank"><img src="assets/01-hero/hero-couple-portrait.jpg" alt="moment" /></a>
-      <a href="assets/03-story/story-couple.jpg" target="_blank"><img src="assets/03-story/story-couple.jpg" alt="moment" /></a>
-      <a href="assets/06-bride-groom-gallery/gallery-bridal-bouquet.jpg" target="_blank"><img src="assets/06-bride-groom-gallery/gallery-bridal-bouquet.jpg" alt="moment" /></a>
-      <a href="assets/06-bride-groom-gallery/gallery-bouquet-rings.jpg" target="_blank"><img src="assets/06-bride-groom-gallery/gallery-bouquet-rings.jpg" alt="moment" /></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== DRESS CODE ============================== -->
-<section class="dark dress reveal">
-  <div class="wrap dress-grid">
-    <div class="dress-copy">
-      <h2 class="sec-title"><span class="cap">D</span>ress <span class="cap">C</span>ode</h2>
-      <div class="divider"></div>
-      <p>There are no constraints; wear your comfortable traditional outfit for the wedding.</p>
-      <div class="swatches">
-        <span style="background:#c9a24b"></span>
-        <span style="background:#4a1d5c"></span>
-        <span style="background:#249658"></span>
-        <span style="background:#f0a6c3"></span>
-        <span style="background:#8a1a5c"></span>
-      </div>
-    </div>
-    <!-- outfit inspiration — swap files in assets/07-dress-code/ -->
-    <div class="dress-photos">
-      <div class="poly dw1"><img src="assets/07-dress-code/dresscode-outfit-1.png" alt="Outfit inspiration" /></div>
-      <div class="poly dw2"><img src="assets/07-dress-code/dresscode-outfit-2.png" alt="Outfit inspiration" /></div>
+      <a href="assets/06-bride-groom-gallery/moment-1.png" target="_blank"><img src="assets/06-bride-groom-gallery/moment-1.png" alt="Raghu and Priyanka" /></a>
+      <a href="assets/06-bride-groom-gallery/moment-2.png" target="_blank"><img src="assets/06-bride-groom-gallery/moment-2.png" alt="Raghu and Priyanka" /></a>
+      <a href="assets/06-bride-groom-gallery/moment-3.png" target="_blank"><img src="assets/06-bride-groom-gallery/moment-3.png" alt="Raghu and Priyanka" /></a>
+      <a href="assets/06-bride-groom-gallery/moment-4.png" target="_blank"><img src="assets/06-bride-groom-gallery/moment-4.png" alt="Raghu and Priyanka" /></a>
     </div>
   </div>
 </section>
@@ -819,8 +792,7 @@ const CONFIG = {
   weddingTarget: { y:2026, m:11, d:13, h:20, min:22 },
   heroDate: "Wedding Day · 13 · 12 · 2026",
   wedding:   { date:"13 Dec 2026", time:"8:22 PM" },
-  mapUrl:    "https://www.google.com/maps?q=16.430979181524382,81.93613190277415",
-  musicSrc:  "music.mp3"   // drop an mp3 beside index.html
+  mapUrl:    "https://www.google.com/maps?q=16.430979181524382,81.93613190277415"
 };
 
 /* apply config */
@@ -832,22 +804,11 @@ ticketNames.innerHTML = CONFIG.name1 + " &amp; " + CONFIG.name2;
 wedDate.textContent = CONFIG.wedding.date;
 wedTime.textContent = CONFIG.wedding.time;
 mapLink.href = CONFIG.mapUrl;
-document.querySelector('#song source').src = CONFIG.musicSrc;
 
 /* mobile menu */
 burger.addEventListener('click', () => navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-/* music toggle */
-const song = document.getElementById('song');
-musicBtn.addEventListener('click', () => {
-  if (song.paused) {
-    song.play().then(() => musicBtn.classList.add('playing'))
-      .catch(() => alert('Add a "music.mp3" file next to index.html to enable music 🎵'));
-  } else {
-    song.pause(); musicBtn.classList.remove('playing');
-  }
-});
 
 /* countdown */
 const WT = CONFIG.weddingTarget;
@@ -911,7 +872,7 @@ if (window.Lenis) {
 /* lightbox: click any photo to zoom fullscreen; click image / outside / Esc to close */
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
-const ZOOM_SEL = '.gallery-grid img, .photo img, .person .photo img, .dress-inspo img, .ticket-photo img, .mandapam img';
+const ZOOM_SEL = '.framed img, .gallery-grid img, .photo img, .person .photo img, .dress-inspo img, .ticket-photo img, .mandapam img';
 function openLb(src, alt){
   lbImg.src = src; lbImg.alt = alt || '';
   lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
